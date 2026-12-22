@@ -1,0 +1,8 @@
+build/
+dist/
+*.apk
+*.keystore
+*.jks
+*.pass
+.DS_Store
+.venv/
