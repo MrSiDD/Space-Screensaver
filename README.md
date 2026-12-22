@@ -100,6 +100,21 @@ echo 1.0.1 > VERSION        # bump the version
 Attach the APK and the `.sha256` to a GitHub release. Updates only install over the same key, so keep the key file and its password safe.
 Never commit `*.keystore` or `*.pass` (they are in `.gitignore`).
 
+### GitHub Actions
+
+`.github/workflows/build.yml` builds a debug APK on every push and pull request (download it from the run's *Artifacts*).
+
+To let it also publish signed releases, add two repository secrets (*Settings → Secrets and variables → Actions*):
+
+| Secret | Value |
+|---|---|
+| `RELEASE_KEYSTORE_BASE64` | `base64 -i ~/.config/space-screensaver/release.keystore` (copy the output) |
+| `RELEASE_KEYSTORE_PASSWORD` | the contents of `~/.config/space-screensaver/release.pass` |
+
+Then bump `VERSION`, commit, and push a matching tag: `git tag v1.0.1 && git push --tags`. The workflow checks that the tag matches
+`VERSION`, builds and signs the APK, and creates a GitHub release with the APK and its `.sha256`. Without the secrets it only warns,
+so you can also keep the key on your own machine and upload releases by hand.
+
 ## Credits and licence
 
 Code: MIT, see [LICENSE](LICENSE). Pictures are downloaded from NASA at runtime and are not part of this repository; this app is
