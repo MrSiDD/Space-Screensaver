@@ -115,6 +115,12 @@ Then bump `VERSION`, commit, and push a matching tag: `git tag v1.0.1 && git pus
 `VERSION`, builds and signs the APK, and creates a GitHub release with the APK and its `.sha256`. Without the secrets it only warns,
 so you can also keep the key on your own machine and upload releases by hand.
 
+## Support
+
+If you like it, you can [buy me a coffee](https://buymeacoffee.com/mrsidd). Thank you!
+
+[![Buy me a coffee](https://img.shields.io/badge/buy%20me%20a%20coffee-mrsidd-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/mrsidd)
+
 ## Credits and licence
 
 Code: MIT, see [LICENSE](LICENSE). Pictures are downloaded from NASA at runtime and are not part of this repository; this app is
